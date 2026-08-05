@@ -1,0 +1,274 @@
+[
+ {
+  "method": "COPRAS",
+  "a": "pymcdm",
+  "b": "pyDecision",
+  "verdict": "DEFECT",
+  "case": "tb_car4x4",
+  "ranking_a": [
+   2,
+   4,
+   1,
+   3
+  ],
+  "ranking_b": [
+   1,
+   3,
+   2,
+   4
+  ],
+  "explanation": "pymcdm violates the dominance property for COPRAS: a strictly dominant alternative is not ranked first"
+ },
+ {
+  "method": "COPRAS",
+  "a": "pymcdm",
+  "b": "scikit-criteria",
+  "verdict": "DEFECT",
+  "case": "tb_car4x4",
+  "ranking_a": [
+   2,
+   4,
+   1,
+   3
+  ],
+  "ranking_b": [
+   1,
+   3,
+   2,
+   4
+  ],
+  "explanation": "pymcdm violates the dominance property for COPRAS: a strictly dominant alternative is not ranked first"
+ },
+ {
+  "method": "COCOSO",
+  "a": "pyDecision",
+  "b": "scikit-criteria",
+  "verdict": "UNEXPLAINED",
+  "case": "tb_supplier5x4",
+  "ranking_a": [
+   2,
+   3,
+   5,
+   1,
+   4
+  ],
+  "ranking_b": [
+   3,
+   1,
+   4,
+   2,
+   5
+  ],
+  "explanation": "no documented configuration of either library reproduces the other; candidate defect warranting an upstream report"
+ },
+ {
+  "method": "WASPAS",
+  "a": "pyDecision",
+  "b": "scikit-criteria",
+  "verdict": "UNEXPLAINED",
+  "case": "syn_0001",
+  "ranking_a": [
+   4,
+   3,
+   1,
+   2
+  ],
+  "ranking_b": [
+   4,
+   2,
+   3,
+   1
+  ],
+  "explanation": "no documented configuration of either library reproduces the other; candidate defect warranting an upstream report"
+ },
+ {
+  "method": "CODAS",
+  "a": "pymcdm",
+  "b": "pyDecision",
+  "verdict": "UNEXPLAINED",
+  "case": "syn_0004",
+  "ranking_a": [
+   1,
+   2,
+   4,
+   3
+  ],
+  "ranking_b": [
+   2,
+   1,
+   4,
+   3
+  ],
+  "explanation": "no documented configuration of either library reproduces the other; candidate defect warranting an upstream report"
+ },
+ {
+  "method": "CODAS",
+  "a": "pyDecision",
+  "b": "scikit-criteria",
+  "verdict": "UNEXPLAINED",
+  "case": "syn_0004",
+  "ranking_a": [
+   2,
+   1,
+   4,
+   3
+  ],
+  "ranking_b": [
+   1,
+   2,
+   4,
+   3
+  ],
+  "explanation": "no documented configuration of either library reproduces the other; candidate defect warranting an upstream report"
+ },
+ {
+  "method": "ARAS",
+  "a": "pymcdm",
+  "b": "scikit-criteria",
+  "verdict": "UNEXPLAINED",
+  "case": "syn_0010",
+  "ranking_a": [
+   7,
+   5,
+   6,
+   3,
+   4,
+   2,
+   1
+  ],
+  "ranking_b": [
+   7,
+   5,
+   6,
+   4,
+   3,
+   2,
+   1
+  ],
+  "explanation": "no documented configuration of either library reproduces the other; candidate defect warranting an upstream report"
+ },
+ {
+  "method": "ARAS",
+  "a": "pyDecision",
+  "b": "scikit-criteria",
+  "verdict": "UNEXPLAINED",
+  "case": "syn_0010",
+  "ranking_a": [
+   7,
+   5,
+   6,
+   3,
+   4,
+   2,
+   1
+  ],
+  "ranking_b": [
+   7,
+   5,
+   6,
+   4,
+   3,
+   2,
+   1
+  ],
+  "explanation": "no documented configuration of either library reproduces the other; candidate defect warranting an upstream report"
+ },
+ {
+  "method": "MABAC",
+  "a": "pymcdm",
+  "b": "scikit-criteria",
+  "verdict": "UNEXPLAINED",
+  "case": "syn_0010",
+  "ranking_a": [
+   6,
+   4,
+   5,
+   2,
+   7,
+   3,
+   1
+  ],
+  "ranking_b": [
+   7,
+   2,
+   6,
+   3,
+   5,
+   4,
+   1
+  ],
+  "explanation": "no documented configuration of either library reproduces the other; candidate defect warranting an upstream report"
+ },
+ {
+  "method": "TOPSIS",
+  "a": "pymcdm",
+  "b": "scikit-criteria",
+  "verdict": "UNEXPLAINED",
+  "case": "syn_0015",
+  "ranking_a": [
+   1,
+   2,
+   4,
+   3,
+   5
+  ],
+  "ranking_b": [
+   3,
+   1,
+   4,
+   2,
+   5
+  ],
+  "explanation": "no documented configuration of either library reproduces the other; candidate defect warranting an upstream report"
+ },
+ {
+  "method": "WASPAS",
+  "a": "pymcdm",
+  "b": "pyDecision",
+  "verdict": "UNEXPLAINED",
+  "case": "syn_0015",
+  "ranking_a": [
+   2,
+   3,
+   4,
+   1,
+   5
+  ],
+  "ranking_b": [
+   1,
+   3,
+   4,
+   2,
+   5
+  ],
+  "explanation": "no documented configuration of either library reproduces the other; candidate defect warranting an upstream report"
+ },
+ {
+  "method": "CODAS",
+  "a": "pymcdm",
+  "b": "scikit-criteria",
+  "verdict": "UNEXPLAINED",
+  "case": "syn_0049",
+  "ranking_a": [
+   8,
+   1,
+   7,
+   2,
+   5,
+   6,
+   3,
+   4
+  ],
+  "ranking_b": [
+   8,
+   2,
+   7,
+   1,
+   3,
+   6,
+   4,
+   5
+  ],
+  "explanation": "no documented configuration of either library reproduces the other; candidate defect warranting an upstream report"
+ }
+]

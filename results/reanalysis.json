@@ -1,0 +1,891 @@
+{
+ "n_cases": 7,
+ "n_pairs": 13,
+ "identical_pct": 15.4,
+ "same_winner_pct": 53.8,
+ "conclusion_library_dependent_pct": 46.2,
+ "published_ranking_reproduced": {
+  "n_with_published": 7,
+  "n_reproduced": 3
+ },
+ "verdicts": {
+  "EXPLAINED_VARIANT": 6,
+  "REPORTING_CONVENTION": 1,
+  "DEFECT": 2,
+  "UNEXPLAINED": 2,
+  "AGREE": 2
+ },
+ "real_vs_random": {
+  "TOPSIS": {
+   "real_n": 6,
+   "real_same_winner_pct": 50.0,
+   "random_n": 80,
+   "random_same_winner_pct": 67.5
+  },
+  "VIKOR": {
+   "real_n": 1,
+   "real_same_winner_pct": 0.0,
+   "random_n": 80,
+   "random_same_winner_pct": 75.0
+  },
+  "COPRAS": {
+   "real_n": 2,
+   "real_same_winner_pct": 50.0,
+   "random_n": 80,
+   "random_same_winner_pct": 21.2
+  },
+  "ARAS": {
+   "real_n": 1,
+   "real_same_winner_pct": 100.0,
+   "random_n": 80,
+   "random_same_winner_pct": 98.8
+  },
+  "WASPAS": {
+   "real_n": 2,
+   "real_same_winner_pct": 50.0,
+   "random_n": 80,
+   "random_same_winner_pct": 66.2
+  },
+  "EDAS": {
+   "real_n": 1,
+   "real_same_winner_pct": 100.0,
+   "random_n": 80,
+   "random_same_winner_pct": 100.0
+  }
+ },
+ "rows": [
+  {
+   "case_id": "zhang_entropy_ahp_topsis_2020",
+   "domain": "supplier selection",
+   "doi": "10.3390/e22020259",
+   "year": 2020,
+   "n_alternatives": 5,
+   "n_criteria": 7,
+   "method": "TOPSIS",
+   "libraries": [
+    "pymcdm",
+    "pyDecision",
+    "scikit-criteria"
+   ],
+   "rankings": {
+    "pymcdm": [
+     1,
+     4,
+     3,
+     5,
+     2
+    ],
+    "pyDecision": [
+     2,
+     3,
+     4,
+     5,
+     1
+    ],
+    "scikit-criteria": [
+     2,
+     3,
+     5,
+     4,
+     1
+    ]
+   },
+   "identical": false,
+   "same_winner": false,
+   "mean_kendall_tau": 0.6,
+   "published_ranking": [
+    1,
+    5,
+    2,
+    3,
+    4
+   ],
+   "own_method": true,
+   "reproduces_published": [],
+   "verdict": "EXPLAINED_VARIANT",
+   "explanation": "pymcdm reproduces pyDecision under normalization=vector_normalization; the divergence is a default-setting difference"
+  },
+  {
+   "case_id": "pcm_material_selection_srp_2023",
+   "domain": "material selection (phase change materials)",
+   "doi": "not visible",
+   "year": 2023,
+   "n_alternatives": 9,
+   "n_criteria": 6,
+   "method": "TOPSIS",
+   "libraries": [
+    "pymcdm",
+    "pyDecision",
+    "scikit-criteria"
+   ],
+   "rankings": {
+    "pymcdm": [
+     6,
+     9,
+     8,
+     4,
+     5,
+     7,
+     2,
+     3,
+     1
+    ],
+    "pyDecision": [
+     1,
+     8,
+     9,
+     5,
+     6,
+     7,
+     3,
+     4,
+     2
+    ],
+    "scikit-criteria": [
+     1,
+     8,
+     9,
+     5,
+     6,
+     7,
+     3,
+     4,
+     2
+    ]
+   },
+   "identical": false,
+   "same_winner": false,
+   "mean_kendall_tau": 0.7777777777777777,
+   "published_ranking": null,
+   "own_method": false,
+   "reproduces_published": [],
+   "verdict": "EXPLAINED_VARIANT",
+   "explanation": "pymcdm reproduces pyDecision under normalization=vector_normalization; the divergence is a default-setting difference"
+  },
+  {
+   "case_id": "pcm_material_selection_srp_2023",
+   "domain": "material selection (phase change materials)",
+   "doi": "not visible",
+   "year": 2023,
+   "n_alternatives": 9,
+   "n_criteria": 6,
+   "method": "VIKOR",
+   "libraries": [
+    "pymcdm",
+    "pyDecision",
+    "scikit-criteria"
+   ],
+   "rankings": {
+    "pymcdm": [
+     6,
+     9,
+     8,
+     4,
+     5,
+     7,
+     2,
+     3,
+     1
+    ],
+    "pyDecision": [
+     6,
+     9,
+     8,
+     4,
+     5,
+     7,
+     2,
+     3,
+     1
+    ],
+    "scikit-criteria": [
+     5,
+     8,
+     7,
+     3,
+     4,
+     6,
+     1,
+     2,
+     1
+    ]
+   },
+   "identical": false,
+   "same_winner": false,
+   "mean_kendall_tau": 0.9814814814814815,
+   "published_ranking": null,
+   "own_method": false,
+   "reproduces_published": [],
+   "verdict": "REPORTING_CONVENTION",
+   "explanation": "pymcdm and scikit-criteria produce numerically equivalent VIKOR scores but different rankings; the difference is in the score-to-ranking convention (tie policy or compromise-set adjustment), not in the computation"
+  },
+  {
+   "case_id": "pcm_material_selection_srp_2023",
+   "domain": "material selection (phase change materials)",
+   "doi": "not visible",
+   "year": 2023,
+   "n_alternatives": 9,
+   "n_criteria": 6,
+   "method": "COPRAS",
+   "libraries": [
+    "pymcdm",
+    "pyDecision",
+    "scikit-criteria"
+   ],
+   "rankings": {
+    "pymcdm": [
+     1,
+     2,
+     8,
+     9,
+     7,
+     5,
+     6,
+     4,
+     3
+    ],
+    "pyDecision": [
+     1,
+     7,
+     6,
+     8,
+     5,
+     3,
+     4,
+     9,
+     2
+    ],
+    "scikit-criteria": [
+     1,
+     7,
+     6,
+     8,
+     5,
+     3,
+     4,
+     9,
+     2
+    ]
+   },
+   "identical": false,
+   "same_winner": true,
+   "mean_kendall_tau": 0.6296296296296297,
+   "published_ranking": null,
+   "own_method": false,
+   "reproduces_published": [],
+   "verdict": "DEFECT",
+   "explanation": "pymcdm violates the dominance property for COPRAS: a strictly dominant alternative is not ranked first"
+  },
+  {
+   "case_id": "pcm_material_selection_srp_2023",
+   "domain": "material selection (phase change materials)",
+   "doi": "not visible",
+   "year": 2023,
+   "n_alternatives": 9,
+   "n_criteria": 6,
+   "method": "ARAS",
+   "libraries": [
+    "pymcdm",
+    "pyDecision",
+    "scikit-criteria"
+   ],
+   "rankings": {
+    "pymcdm": [
+     1,
+     6,
+     7,
+     9,
+     5,
+     4,
+     3,
+     8,
+     2
+    ],
+    "pyDecision": [
+     1,
+     6,
+     7,
+     9,
+     5,
+     4,
+     3,
+     8,
+     2
+    ],
+    "scikit-criteria": [
+     1,
+     7,
+     6,
+     8,
+     5,
+     3,
+     4,
+     9,
+     2
+    ]
+   },
+   "identical": false,
+   "same_winner": true,
+   "mean_kendall_tau": 0.8888888888888888,
+   "published_ranking": null,
+   "own_method": false,
+   "reproduces_published": [],
+   "verdict": "UNEXPLAINED",
+   "explanation": "no documented configuration of either library reproduces the other; candidate defect warranting an upstream report"
+  },
+  {
+   "case_id": "pcm_material_selection_srp_2023",
+   "domain": "material selection (phase change materials)",
+   "doi": "not visible",
+   "year": 2023,
+   "n_alternatives": 9,
+   "n_criteria": 6,
+   "method": "WASPAS",
+   "libraries": [
+    "pymcdm",
+    "pyDecision",
+    "scikit-criteria"
+   ],
+   "rankings": {
+    "pymcdm": [
+     1,
+     9,
+     6,
+     8,
+     4,
+     5,
+     3,
+     7,
+     2
+    ],
+    "pyDecision": [
+     3,
+     9,
+     8,
+     5,
+     6,
+     7,
+     2,
+     4,
+     1
+    ],
+    "scikit-criteria": [
+     1,
+     6,
+     5,
+     7,
+     4,
+     2,
+     8,
+     9,
+     3
+    ]
+   },
+   "identical": false,
+   "same_winner": false,
+   "mean_kendall_tau": 0.3333333333333333,
+   "published_ranking": null,
+   "own_method": false,
+   "reproduces_published": [],
+   "verdict": "UNEXPLAINED",
+   "explanation": "no documented configuration of either library reproduces the other; candidate defect warranting an upstream report"
+  },
+  {
+   "case_id": "pcm_material_selection_srp_2023",
+   "domain": "material selection (phase change materials)",
+   "doi": "not visible",
+   "year": 2023,
+   "n_alternatives": 9,
+   "n_criteria": 6,
+   "method": "EDAS",
+   "libraries": [
+    "pymcdm",
+    "pyDecision",
+    "scikit-criteria"
+   ],
+   "rankings": {
+    "pymcdm": [
+     1,
+     7,
+     4,
+     5,
+     3,
+     2,
+     9,
+     8,
+     6
+    ],
+    "pyDecision": [
+     1,
+     7,
+     4,
+     5,
+     3,
+     2,
+     9,
+     8,
+     6
+    ],
+    "scikit-criteria": [
+     1,
+     7,
+     4,
+     5,
+     3,
+     2,
+     9,
+     8,
+     6
+    ]
+   },
+   "identical": true,
+   "same_winner": true,
+   "mean_kendall_tau": 1.0,
+   "published_ranking": null,
+   "own_method": false,
+   "reproduces_published": [],
+   "verdict": "AGREE",
+   "explanation": ""
+  },
+  {
+   "case_id": "vendor_medical_equipment_topsis_2023",
+   "domain": "vendor selection (medical equipment)",
+   "doi": "not visible",
+   "year": 2023,
+   "n_alternatives": 5,
+   "n_criteria": 3,
+   "method": "TOPSIS",
+   "libraries": [
+    "pymcdm",
+    "pyDecision",
+    "scikit-criteria"
+   ],
+   "rankings": {
+    "pymcdm": [
+     1,
+     4,
+     5,
+     2,
+     3
+    ],
+    "pyDecision": [
+     1,
+     4,
+     5,
+     2,
+     3
+    ],
+    "scikit-criteria": [
+     1,
+     4,
+     5,
+     2,
+     3
+    ]
+   },
+   "identical": true,
+   "same_winner": true,
+   "mean_kendall_tau": 1.0,
+   "published_ranking": [
+    1,
+    4,
+    5,
+    2,
+    3
+   ],
+   "own_method": true,
+   "reproduces_published": [
+    "pymcdm",
+    "pyDecision",
+    "scikit-criteria"
+   ],
+   "verdict": "AGREE",
+   "explanation": ""
+  },
+  {
+   "case_id": "covid_wave4_copras_2022",
+   "domain": "public health / country performance",
+   "doi": "not visible",
+   "year": 2022,
+   "n_alternatives": 12,
+   "n_criteria": 5,
+   "method": "COPRAS",
+   "libraries": [
+    "pymcdm",
+    "pyDecision",
+    "scikit-criteria"
+   ],
+   "rankings": {
+    "pymcdm": [
+     2,
+     7,
+     1,
+     6,
+     8,
+     10,
+     12,
+     3,
+     5,
+     4,
+     9,
+     11
+    ],
+    "pyDecision": [
+     2,
+     8,
+     12,
+     7,
+     4,
+     5,
+     1,
+     11,
+     10,
+     9,
+     6,
+     3
+    ],
+    "scikit-criteria": [
+     2,
+     8,
+     12,
+     7,
+     4,
+     5,
+     1,
+     11,
+     10,
+     9,
+     6,
+     3
+    ]
+   },
+   "identical": false,
+   "same_winner": false,
+   "mean_kendall_tau": -0.07070707070707072,
+   "published_ranking": [
+    1,
+    6,
+    12,
+    5,
+    4,
+    9,
+    2,
+    11,
+    10,
+    8,
+    7,
+    3
+   ],
+   "own_method": true,
+   "reproduces_published": [],
+   "verdict": "DEFECT",
+   "explanation": "pymcdm violates the dominance property for COPRAS: a strictly dominant alternative is not ranked first"
+  },
+  {
+   "case_id": "biodegradable_polymer_packaging_2023",
+   "domain": "material selection (food packaging polymers)",
+   "doi": "not visible",
+   "year": 2023,
+   "n_alternatives": 5,
+   "n_criteria": 7,
+   "method": "TOPSIS",
+   "libraries": [
+    "pymcdm",
+    "pyDecision",
+    "scikit-criteria"
+   ],
+   "rankings": {
+    "pymcdm": [
+     1,
+     4,
+     3,
+     5,
+     2
+    ],
+    "pyDecision": [
+     2,
+     4,
+     3,
+     5,
+     1
+    ],
+    "scikit-criteria": [
+     2,
+     4,
+     3,
+     5,
+     1
+    ]
+   },
+   "identical": false,
+   "same_winner": false,
+   "mean_kendall_tau": 0.8666666666666667,
+   "published_ranking": [
+    1,
+    3,
+    4,
+    5,
+    2
+   ],
+   "own_method": true,
+   "reproduces_published": [],
+   "verdict": "EXPLAINED_VARIANT",
+   "explanation": "pymcdm reproduces pyDecision under normalization=vector_normalization; the divergence is a default-setting difference"
+  },
+  {
+   "case_id": "biodegradable_polymer_packaging_2023",
+   "domain": "material selection (food packaging polymers)",
+   "doi": "not visible",
+   "year": 2023,
+   "n_alternatives": 5,
+   "n_criteria": 7,
+   "method": "WASPAS",
+   "libraries": [
+    "pymcdm",
+    "pyDecision",
+    "scikit-criteria"
+   ],
+   "rankings": {
+    "pymcdm": [
+     1,
+     3,
+     4,
+     5,
+     2
+    ],
+    "pyDecision": [
+     1,
+     4,
+     3,
+     5,
+     2
+    ],
+    "scikit-criteria": [
+     1,
+     4,
+     3,
+     5,
+     2
+    ]
+   },
+   "identical": false,
+   "same_winner": true,
+   "mean_kendall_tau": 0.8666666666666667,
+   "published_ranking": [
+    1,
+    3,
+    4,
+    5,
+    2
+   ],
+   "own_method": true,
+   "reproduces_published": [
+    "pymcdm"
+   ],
+   "verdict": "EXPLAINED_VARIANT",
+   "explanation": "pymcdm reproduces pyDecision under normalization=minmax_normalization; the divergence is a default-setting difference"
+  },
+  {
+   "case_id": "biomass_burkina_ahp_topsis_2023",
+   "domain": "energy (biomass feedstock selection)",
+   "doi": "not visible",
+   "year": 2023,
+   "n_alternatives": 5,
+   "n_criteria": 6,
+   "method": "TOPSIS",
+   "libraries": [
+    "pymcdm",
+    "pyDecision"
+   ],
+   "rankings": {
+    "pymcdm": [
+     1,
+     5,
+     2,
+     4,
+     3
+    ],
+    "pyDecision": [
+     1,
+     5,
+     4,
+     3,
+     2
+    ]
+   },
+   "identical": false,
+   "same_winner": true,
+   "mean_kendall_tau": 0.6000000000000001,
+   "published_ranking": [
+    1,
+    5,
+    4,
+    3,
+    2
+   ],
+   "own_method": true,
+   "reproduces_published": [
+    "pyDecision"
+   ],
+   "verdict": "EXPLAINED_VARIANT",
+   "explanation": "pymcdm reproduces pyDecision under normalization=vector_normalization; the divergence is a default-setting difference"
+  },
+  {
+   "case_id": "smartphone_topsis_normalization_2023",
+   "domain": "consumer product selection (smartphones)",
+   "doi": "not visible",
+   "year": 2023,
+   "n_alternatives": 30,
+   "n_criteria": 5,
+   "method": "TOPSIS",
+   "libraries": [
+    "pymcdm",
+    "pyDecision",
+    "scikit-criteria"
+   ],
+   "rankings": {
+    "pymcdm": [
+     3,
+     27,
+     7,
+     11,
+     17,
+     4,
+     14,
+     12,
+     25,
+     2,
+     29,
+     8,
+     24,
+     19,
+     21,
+     5,
+     28,
+     13,
+     9,
+     18,
+     15,
+     23,
+     16,
+     30,
+     6,
+     20,
+     26,
+     10,
+     1,
+     22
+    ],
+    "pyDecision": [
+     2,
+     26,
+     5,
+     13,
+     17,
+     7,
+     20,
+     18,
+     29,
+     8,
+     28,
+     6,
+     12,
+     25,
+     21,
+     10,
+     27,
+     15,
+     11,
+     14,
+     24,
+     22,
+     19,
+     30,
+     3,
+     16,
+     9,
+     4,
+     1,
+     23
+    ],
+    "scikit-criteria": [
+     2,
+     23,
+     3,
+     15,
+     20,
+     7,
+     17,
+     8,
+     30,
+     9,
+     27,
+     6,
+     14,
+     12,
+     22,
+     11,
+     26,
+     18,
+     13,
+     16,
+     28,
+     25,
+     21,
+     29,
+     4,
+     19,
+     10,
+     5,
+     1,
+     24
+    ]
+   },
+   "identical": false,
+   "same_winner": true,
+   "mean_kendall_tau": 0.7057471264367816,
+   "published_ranking": [
+    2,
+    25,
+    4,
+    16,
+    19,
+    7,
+    20,
+    10,
+    30,
+    9,
+    28,
+    6,
+    14,
+    12,
+    22,
+    11,
+    26,
+    17,
+    13,
+    15,
+    29,
+    23,
+    21,
+    27,
+    3,
+    18,
+    8,
+    5,
+    1,
+    24
+   ],
+   "own_method": true,
+   "reproduces_published": [],
+   "verdict": "EXPLAINED_VARIANT",
+   "explanation": "pymcdm reproduces pyDecision under normalization=vector_normalization; the divergence is a default-setting difference"
+  }
+ ],
+ "skipped": [
+  [
+   "pcm_material_selection_srp_2023",
+   "own method not runnable (Simple Ranking Process (SRP)) -- used for library agreement only"
+  ]
+ ]
+}
