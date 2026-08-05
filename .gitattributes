@@ -1,0 +1,12 @@
+# Normalise line endings. This repository is forked by the journal on
+# acceptance and cloned by reviewers on other platforms, so text files are
+# stored and checked out with LF regardless of the contributor's OS.
+* text=auto eol=lf
+
+# Binary: never touch these.
+*.png binary
+
+# Recorded run output. Diffing a 5 MB results file is never useful, and
+# treating it as text invites accidental normalisation of a reproducibility
+# artefact the paper cites.
+results/*.json -diff linguist-generated
