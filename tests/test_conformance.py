@@ -154,25 +154,54 @@ def test_ranking_is_a_valid_ranking(adapter):
 
 
 # ------------------------------------------------- the two headline findings --
-def test_pymcdm_copras_violates_dominance():
+def _pymcdm_version():
+    """(major, minor, patch) of the installed pymcdm, or None."""
+    import importlib.metadata as md
+    try:
+        return tuple(int(x) for x in md.version("pymcdm").split(".")[:3])
+    except Exception:
+        return None
+
+
+# The defect this paper reports was fixed upstream in pymcdm 1.4.1 (issue #7).
+# These tests are version-gated so the paper's historical claim stays testable
+# against 1.4.0, while 1.4.1+ is asserted to match the published formula.
+COPRAS_FIXED_IN = (1, 4, 1)
+
+
+def test_pymcdm_copras_dominance_matches_version():
     """Regression test for the defect reported in the paper.
 
-    pymcdm 1.4.0 computes Q = S+ + S-, so a strictly dominant alternative is
-    not ranked first. If this test starts FAILING, the upstream bug has been
-    fixed -- update the paper's claim rather than the test.
+    pymcdm <= 1.4.0 computes Q = S+ + S-, so a strictly dominant alternative
+    is not ranked first; 1.4.1 restores the published formula and passes.
     """
     pym = [a for a in adapters if a.library == "pymcdm"]
     if not pym:
         pytest.skip("pymcdm not installed")
+    ver = _pymcdm_version()
+    if ver is None:
+        pytest.skip("cannot determine pymcdm version")
     outcome = check_dominance(pym[0], "COPRAS")
-    assert outcome.passed is False, (
-        "pymcdm COPRAS now passes dominance -- the upstream defect appears fixed"
-    )
+    if ver < COPRAS_FIXED_IN:
+        assert outcome.passed is False, (
+            f"pymcdm {ver} COPRAS passes dominance -- expected the pre-1.4.1 defect"
+        )
+    else:
+        assert outcome.passed is True, (
+            f"pymcdm {ver} COPRAS fails dominance -- the 1.4.1 fix appears regressed"
+        )
 
 
-def test_pymcdm_copras_equals_sp_plus_sm():
-    """The algebraic characterisation of the defect."""
+def test_pymcdm_copras_formula_matches_version():
+    """The algebraic characterisation of the defect, and of the fix.
+
+    <= 1.4.0 collapses to Q = S+ + S-; 1.4.1 implements the published
+    Zavadskas-Kaklauskas formula with both summation terms restored.
+    """
     pymcdm_methods = pytest.importorskip("pymcdm.methods")
+    ver = _pymcdm_version()
+    if ver is None:
+        pytest.skip("cannot determine pymcdm version")
     rng = np.random.default_rng(0)
     for _ in range(50):
         n, k = 5, 4
@@ -181,9 +210,17 @@ def test_pymcdm_copras_equals_sp_plus_sm():
         t = np.array([1, 1, -1, -1])
         nm = m / m.sum(axis=0)
         d = nm * w
-        expected = d[:, t == 1].sum(axis=1) + d[:, t == -1].sum(axis=1)
+        sp = d[:, t == 1].sum(axis=1)
+        sm = d[:, t == -1].sum(axis=1)
+        if ver < COPRAS_FIXED_IN:
+            expected = sp + sm                                   # the collapse
+        else:
+            expected = sp + (sm.min() * sm.sum()) / (
+                sm * (sm.min() / sm).sum()
+            )                                                    # published eq.
         expected = expected / expected.max()
         got = np.asarray(pymcdm_methods.COPRAS()(m, w, t), dtype=float)
+        got = got / got.max()
         assert np.allclose(got, expected, atol=1e-12)
 
 
