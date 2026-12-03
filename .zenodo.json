@@ -1,0 +1,23 @@
+{
+  "upload_type": "software",
+  "title": "mcdaconform: cross-implementation conformance testing and divergence attribution for multi-criteria decision analysis software",
+  "description": "<p>mcdaconform runs the same multi-criteria decision analysis problem through independent Python implementations (pymcdm, pyDecision, scikit-criteria), compares the rankings they produce, and attributes any divergence to a specific cause: an explained algorithmic variant, a reporting convention, a semantic limitation of one library, or a genuine defect. It ships a validation suite including a dominance gate, a corpus of synthetic and published decision matrices, and a re-analysis of published applied MCDA studies asking whether the software chosen changes the paper's conclusion.</p>",
+  "creators": [
+    {
+      "name": "Al Mahmud, Jubaer",
+      "affiliation": "Independent Researcher, Dhaka, Bangladesh",
+      "orcid": "0009-0000-4588-6093"
+    }
+  ],
+  "keywords": [
+    "multi-criteria decision analysis",
+    "MCDM",
+    "conformance testing",
+    "differential testing",
+    "research software",
+    "reproducibility",
+    "TOPSIS",
+    "COPRAS"
+  ],
+  "language": "eng"
+}
